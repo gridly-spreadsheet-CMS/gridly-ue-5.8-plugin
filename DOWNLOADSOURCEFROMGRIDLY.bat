@@ -1,0 +1,1 @@
+"E:\work\Gridly\UE-enignes\UE_5.7\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "E:\work\Gridly\Unreal Projects\UE57\UE57.uproject" -run=GridlyImportExportCommandlet -Config="E:\work\Gridly\Unreal Projects\UE57\Plugins\Gridly\Config\ImportExport.ini" -Section=DownloadSourceChanges
