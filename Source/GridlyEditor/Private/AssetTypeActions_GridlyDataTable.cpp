@@ -14,7 +14,7 @@
 #include "HttpModule.h"
 #include "IDesktopPlatform.h"
 #include "JsonObjectConverter.h"
-#include "Slate.h"
+//#include "Slate.h"
 #include "ToolMenus.h"
 #include "Editor/DataTableEditor/Public/DataTableEditorModule.h"
 #include "EditorFramework/AssetImportData.h"
