@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Dom/JsonObject.h"
 #include "Internationalization/PolyglotTextData.h"
 
 class FLocTextHelper;

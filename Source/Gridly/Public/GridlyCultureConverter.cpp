@@ -13,6 +13,7 @@
 
 // For culture and regex handling
 #include "Internationalization/Regex.h"
+#include "Internationalization/TextLocalizationManager.h"
 #include "Kismet/KismetInternationalizationLibrary.h"
 
 // For logging

@@ -5,7 +5,10 @@
 #include "DetailCategoryBuilder.h"
 #include "DetailLayoutBuilder.h"
 #include "DetailWidgetRow.h"
+#include "IDetailCustomization.h"
 #include "GridlyGameSettings.h"
+#include "Input/Reply.h"
+#include "Types/SlateEnums.h"
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Text/STextBlock.h"
 

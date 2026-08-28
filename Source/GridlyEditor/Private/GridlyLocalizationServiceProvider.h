@@ -4,10 +4,13 @@
 
 #include "CoreMinimal.h"
 
+#include "Containers/Queue.h"
 #include "ILocalizationServiceOperation.h"
 #include "ILocalizationServiceProvider.h"
 #include "ILocalizationServiceState.h"
 #include "Interfaces/IHttpRequest.h"
+#include "Internationalization/StringTable.h"
+#include "Misc/ScopedSlowTask.h"
 #include <string>
 #include <fstream>
 #include <iostream>

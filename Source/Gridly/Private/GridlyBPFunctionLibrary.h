@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Internationalization/PolyglotTextData.h"
 #include "Kismet/BlueprintFunctionLibrary.h"
 
 #include "GridlyBPFunctionLibrary.generated.h"

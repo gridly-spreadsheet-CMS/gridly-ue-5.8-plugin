@@ -12,6 +12,8 @@
 #include "HttpModule.h"
 #include "JsonObjectConverter.h"
 #include "GenericPlatform/GenericPlatformHttp.h"
+#include "HAL/PlatformProcess.h"
+#include "Internationalization/PolyglotTextData.h"
 #include "Runtime/Online/HTTP/Public/Interfaces/IHttpResponse.h"
 
 UGridlyTask_DownloadLocalizedTexts::UGridlyTask_DownloadLocalizedTexts()

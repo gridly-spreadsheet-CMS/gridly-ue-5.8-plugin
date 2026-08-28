@@ -2,6 +2,9 @@
 
 #include "GridlyEditor.h"
 
+#include "Features/IModularFeatures.h"
+#include "Framework/Commands/UICommandList.h"
+#include "Framework/MultiBox/MultiBoxBuilder.h"
 #include "GridlyCommands.h"
 #include "GridlyGameSettings.h"
 #include "GridlyGameSettingsDetailsCustomization.h"

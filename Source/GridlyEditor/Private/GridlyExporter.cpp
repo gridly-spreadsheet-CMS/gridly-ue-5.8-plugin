@@ -1,12 +1,17 @@
 #include "GridlyExporter.h"
 
+#include "DataTableUtils.h"
 #include "GridlyCultureConverter.h"
 #include "GridlyDataTableImporterJSON.h"
 #include "GridlyGameSettings.h"
 #include "Dom/JsonObject.h"
 #include "Dom/JsonValue.h"
+#include "Internationalization/InternationalizationMetadata.h"
 #include "Internationalization/PolyglotTextData.h"
 #include "LocTextHelper.h"
+#include "Serialization/JsonSerializer.h"
+#include "Serialization/JsonWriter.h"
+#include "UObject/UnrealType.h"
 
 bool FGridlyExporter::ConvertToJson(const TArray<FPolyglotTextData>& PolyglotTextDatas,
 	bool bIncludeTargetTranslations, const TSharedPtr<FLocTextHelper>& LocTextHelperPtr, FString& OutJsonString)

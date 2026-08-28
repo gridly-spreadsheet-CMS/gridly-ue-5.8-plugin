@@ -6,8 +6,11 @@
 #include "GridlyCultureConverter.h"
 #include "GridlyEditor.h"
 #include "LocalizationConfigurationScript.h"
+#include "LocalizationTargetTypes.h"
 #include "LocTextHelper.h"
 #include "Internationalization/PolyglotTextData.h"
+#include "Misc/ConfigCacheIni.h"
+#include "Misc/Paths.h"
 
 bool FGridlyLocalizedText::GetAllTextAsPolyglotTextDatas(ULocalizationTarget* LocalizationTarget,
 	TArray<FPolyglotTextData>& OutPolyglotTextDatas, TSharedPtr<FLocTextHelper>& LocTextHelper)
