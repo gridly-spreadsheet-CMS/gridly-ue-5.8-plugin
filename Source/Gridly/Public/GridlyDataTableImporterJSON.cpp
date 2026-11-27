@@ -7,10 +7,6 @@
 #include "Runtime/Launch/Resources/Version.h"
 #include "GridlyDataTable.h"
 
-#include "DataTableUtils.h"
-#include "HAL/UnrealMemory.h"
-#include "UObject/UnrealType.h"
-
 namespace GridlyDataTableJSONUtils
 {
 const TCHAR* JSONTypeToString(const EJson InType)

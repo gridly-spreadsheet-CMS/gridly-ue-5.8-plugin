@@ -56,11 +56,16 @@ private:
 	const UObject* WorldContextObject;
 
 	int Limit;
+	/** Sum of X-Total-Count over all views requested so far (used for progress only). */
 	int TotalCount;
+	/** Number of records received so far across all views and pages (used for progress only). */
+	int ReceivedCount;
 
 	TArray<FString> ViewIds;
 	int CurrentViewIdIndex;
 	int CurrentOffset;
 
 	TArray<FPolyglotTextData> PolyglotTextDatas;
+	/** Maps a record's full key to its index in PolyglotTextDatas, so records appearing in several views are merged. */
+	TMap<FString, int32> PolyglotTextDataIndexByKey;
 };

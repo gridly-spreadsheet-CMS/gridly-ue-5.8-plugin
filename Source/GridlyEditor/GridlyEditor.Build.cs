@@ -6,11 +6,9 @@ public class GridlyEditor : ModuleRules
 {
 	public GridlyEditor(ReadOnlyTargetRules Target) : base(Target)
 	{
-        PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
-        //PCHUsage = ModuleRules.PCHUsageMode.NoPCHs;
-		//bUseUnity = false;
+		PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
 
-        PrivateDependencyModuleNames.AddRange(
+		PrivateDependencyModuleNames.AddRange(
 			new string[]
 			{
 				"Core",

@@ -8,16 +8,11 @@
 #include "LocalizationConfigurationScript.h"
 #include "LocalizationTargetTypes.h"
 #include "Dom/JsonObject.h"
-#include "Dom/JsonValue.h"
-#include "Internationalization/PolyglotTextData.h"
-#include "GenericPlatform/GenericPlatformFile.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonWriter.h"
-#include "Misc/ConfigCacheIni.h"
-#include "Misc/DateTime.h"
 #include "Misc/FileHelper.h"
-#include "Misc/Paths.h"
+#include "Misc/DateTime.h"
 #include "HAL/PlatformFilemanager.h"
 
 DEFINE_LOG_CATEGORY(LogGridlySourceStringModifier);

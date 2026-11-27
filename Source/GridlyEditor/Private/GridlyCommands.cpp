@@ -3,7 +3,6 @@
 #include "GridlyCommands.h"
 
 #include "GridlyStyle.h"
-#include "HAL/PlatformProcess.h"
 
 #define LOCTEXT_NAMESPACE "FGridlyModule"
 

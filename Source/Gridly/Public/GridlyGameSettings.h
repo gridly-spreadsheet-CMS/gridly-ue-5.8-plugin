@@ -23,7 +23,7 @@ public:
     FString Name;
 
     UPROPERTY(EditAnywhere, Category = ColumnInfo)
-    EGridlyColumnDataType DataType = EGridlyColumnDataType::String;
+    EGridlyColumnDataType DataType;
 };
 
 /** A self-contained Gridly connection (API keys + view IDs) that can be assigned per localization target. */

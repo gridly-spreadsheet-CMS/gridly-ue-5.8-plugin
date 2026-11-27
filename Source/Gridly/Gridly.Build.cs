@@ -6,11 +6,9 @@ public class Gridly : ModuleRules
 {
 	public Gridly(ReadOnlyTargetRules Target) : base(Target)
 	{
-        PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
-        //PCHUsage = ModuleRules.PCHUsageMode.NoPCHs;
-        //bUseUnity = false;
+		PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
 
-        PublicDependencyModuleNames.AddRange(new string[]
+		PublicDependencyModuleNames.AddRange(new string[]
 		{
 			"Core",
             "Json",

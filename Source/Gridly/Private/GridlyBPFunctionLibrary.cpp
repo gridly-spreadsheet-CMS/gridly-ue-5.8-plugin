@@ -5,7 +5,6 @@
 #include "Internationalization/Culture.h"
 #include "Internationalization/Internationalization.h"
 #include "Internationalization/PolyglotTextData.h"
-#include "Internationalization/TextLocalizationManager.h"
 
 FString UGridlyBPFunctionLibrary::GetLocalizationPreviewCulture()
 {

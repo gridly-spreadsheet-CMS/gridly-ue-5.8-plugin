@@ -11,12 +11,7 @@
 #include "GridlyTableRow.h"
 #include "HttpModule.h"
 #include "JsonObjectConverter.h"
-#include "Dom/JsonObject.h"
-#include "Dom/JsonValue.h"
 #include "GenericPlatform/GenericPlatformHttp.h"
-#include "HAL/PlatformProcess.h"
-#include "Serialization/JsonSerializer.h"
-#include "Serialization/JsonWriter.h"
 #include "Runtime/Online/HTTP/Public/Interfaces/IHttpResponse.h"
 
 UGridlyTask_ImportDataTableFromGridly::UGridlyTask_ImportDataTableFromGridly()

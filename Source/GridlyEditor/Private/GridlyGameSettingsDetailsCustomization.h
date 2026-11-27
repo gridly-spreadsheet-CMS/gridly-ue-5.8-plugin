@@ -4,8 +4,6 @@
 
 #include "CoreMinimal.h"
 #include "IDetailCustomization.h"
-#include "Input/Reply.h"
-#include "UObject/WeakObjectPtrTemplates.h"
 
 class IDetailLayoutBuilder;
 

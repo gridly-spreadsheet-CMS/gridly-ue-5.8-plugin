@@ -4,11 +4,8 @@
 
 #include "Framework/Application/SlateApplication.h"
 #include "Interfaces/IPluginManager.h"
-#include "Math/Vector2D.h"
 #include "Slate/SlateGameResources.h"
-#include "Styling/SlateStyle.h"
 #include "Styling/SlateStyleRegistry.h"
-#include "Brushes/SlateImageBrush.h"
 
 TSharedPtr<FSlateStyleSet> FGridlyStyle::StyleInstance = nullptr;
 

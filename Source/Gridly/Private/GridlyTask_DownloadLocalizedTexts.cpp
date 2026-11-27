@@ -12,8 +12,6 @@
 #include "HttpModule.h"
 #include "JsonObjectConverter.h"
 #include "GenericPlatform/GenericPlatformHttp.h"
-#include "HAL/PlatformProcess.h"
-#include "Internationalization/PolyglotTextData.h"
 #include "Runtime/Online/HTTP/Public/Interfaces/IHttpResponse.h"
 
 UGridlyTask_DownloadLocalizedTexts::UGridlyTask_DownloadLocalizedTexts()
@@ -29,8 +27,9 @@ void UGridlyTask_DownloadLocalizedTexts::Activate()
 	const UGridlyGameSettings* GameSettings = GetMutableDefault<UGridlyGameSettings>();
 	const FGridlyConnection Connection = GameSettings->ResolveConnectionForTarget(TargetName);
 
-	Limit = Connection.ImportMaxRecordsPerRequest;
+	Limit = FMath::Max(1, static_cast<int>(Connection.ImportMaxRecordsPerRequest));
 	TotalCount = 0;
+	ReceivedCount = 0;
 
 	ViewIds.Reset();
 	for (const FString& ViewId : Connection.ImportFromViewIds)
@@ -45,6 +44,7 @@ void UGridlyTask_DownloadLocalizedTexts::Activate()
 		TargetName.IsEmpty() ? TEXT("<global>") : *TargetName, ViewIds.Num());
 
 	PolyglotTextDatas.Reset();
+	PolyglotTextDataIndexByKey.Reset();
 
 	RequestPage(0, 0);
 }
@@ -147,25 +147,58 @@ void UGridlyTask_DownloadLocalizedTexts::OnProcessRequestComplete(FHttpRequestPt
 		TMap<FString, FPolyglotTextData> PolyglotTextDataMap;
 		TArray<FGridlyTableRow> TableRows;
 
-		if (FJsonObjectConverter::JsonArrayStringToUStruct(Content, &TableRows, 0, 0)
-		    && FGridlyLocalizedTextConverter::TableRowsToPolyglotTextDatas(TableRows, PolyglotTextDataMap))
+		if (FJsonObjectConverter::JsonArrayStringToUStruct(Content, &TableRows, 0, 0))
 		{
-			TArray<FPolyglotTextData> CurrentPolyglotTextDatas;
-			PolyglotTextDataMap.GenerateValueArray(CurrentPolyglotTextDatas);
-			PolyglotTextDatas.Append(CurrentPolyglotTextDatas);
+			// An empty page (e.g. an empty view) is valid; only a JSON parse failure is an error.
+			// TableRowsToPolyglotTextDatas returns false when there are no rows, so its result is not checked.
+			FGridlyLocalizedTextConverter::TableRowsToPolyglotTextDatas(TableRows, PolyglotTextDataMap);
 
+			// Merge into the accumulated results. The same record can be present in several views
+			// (e.g. one view per language), so combine them instead of producing duplicate entries.
+			for (TPair<FString, FPolyglotTextData>& Pair : PolyglotTextDataMap)
+			{
+				if (const int32* ExistingIndex = PolyglotTextDataIndexByKey.Find(Pair.Key))
+				{
+					FPolyglotTextData& Existing = PolyglotTextDatas[*ExistingIndex];
+					if (Existing.GetNativeString().IsEmpty() && !Pair.Value.GetNativeString().IsEmpty())
+					{
+						Existing.SetNativeString(Pair.Value.GetNativeString());
+						Existing.SetNativeCulture(Pair.Value.GetNativeCulture());
+					}
+					for (const FString& Culture : Pair.Value.GetLocalizedCultures())
+					{
+						FString ExistingString;
+						if (!Existing.GetLocalizedString(Culture, ExistingString) || ExistingString.IsEmpty())
+						{
+							FString NewString;
+							Pair.Value.GetLocalizedString(Culture, NewString);
+							Existing.AddLocalizedString(Culture, NewString);
+						}
+					}
+				}
+				else
+				{
+					PolyglotTextDataIndexByKey.Add(Pair.Key, PolyglotTextDatas.Add(MoveTemp(Pair.Value)));
+				}
+			}
+
+			// X-Total-Count is the record count of the current view only; paginate against it.
 			const int ViewIdTotalCount = FCString::Atoi(*HttpResponsePtr->GetHeader("X-Total-Count"));
 			TotalCount += CurrentOffset == 0 ? ViewIdTotalCount : 0;
+			ReceivedCount += TableRows.Num();
+
 			const float EstimatedProgressViewIds =
 				static_cast<float>(CurrentViewIdIndex) / static_cast<float>(FMath::Max(1, ViewIds.Num()));
-			const float EstimatedProgressPagination = static_cast<float>(PolyglotTextDatas.Num()) / static_cast<float>(TotalCount);
+			const float EstimatedProgressPagination =
+				static_cast<float>(ReceivedCount) / static_cast<float>(FMath::Max(1, TotalCount));
 			const float EstimatedProgress = (EstimatedProgressViewIds + EstimatedProgressPagination) / 2.f;
-			
+
 			OnProgress.Broadcast(PolyglotTextDatas, EstimatedProgress, FGridlyResult::Success);
 			if (OnProgressDelegate.IsBound())
 				OnProgressDelegate.Execute(PolyglotTextDatas, EstimatedProgress);
 
-			if ((CurrentOffset + Limit) < TotalCount)
+			// Stop paging this view once the total is reached, or if the server returned a short/empty page.
+			if (TableRows.Num() > 0 && (CurrentOffset + Limit) < ViewIdTotalCount)
 			{
 				RequestPage(CurrentViewIdIndex, CurrentOffset + Limit);
 			}
